@@ -691,3 +691,56 @@ $('areaGrid').addEventListener('click',function(e){
   var name=card.getAttribute('data-area');
   var a=AREAS.filter(function(x){ return x.name===name; })[0];
   if(!a) return;
+  S.areaSel=name; S.price=a.rate*1100; S.target=Math.round(S.price*S.dp/100);
+  save(); renderAreas(); renderAll();
+  toast(name+' 2BHK loaded: '+inr(S.price)+' into the cost stack');
+  try{ document.getElementById('costs').scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){}
+});
+$('papersList').addEventListener('change',function(e){
+  if(!e.target.matches('input[type=checkbox]')) return;
+  var i=parseInt(e.target.getAttribute('data-paper'),10);
+  S.papers[i]=e.target.checked; save(); renderPapers(); renderAll();
+});
+$('guideList').addEventListener('click',function(e){
+  var q=e.target.closest('.q'); if(!q) return;
+  q.parentElement.classList.toggle('open');
+});
+$('copyBtn').addEventListener('click',function(){
+  var c=allIn({price:S.price,isNew:S.isNew,under:S.under,legal:S.legal,interiors:S.interiors});
+  var loan=S.price-S.price*S.dp/100, m=Math.round(emi(loan,S.rate,S.years));
+  var txt='MY FIRST-HOME PLAN (HomeKit)\n'
+    +'Flat: '+inr(S.price)+' ('+(S.isNew?'new, first sale':'resale')+(S.under?', under-construction':'')+')\n'
+    +'Stamp duty + registration: '+inr(c.duty.total+c.reg)+'\n'
+    +'All-in cost: '+inr(c.total)+'\n'
+    +'Down payment ('+S.dp+'%): '+inr(S.price*S.dp/100)+' — saved '+inr(S.saved)+'\n'
+    +'Home loan: '+inr(loan)+' at '+S.rate+'% for '+S.years+'y → EMI '+inr(m)+'/mo\n'
+    +'Similar rent: '+inr(S.rent)+'/mo · Area: '+S.areaSel;
+  function doneCopy(){ toast('Home plan copied — paste it anywhere'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(doneCopy,function(){ fallbackCopy(txt); doneCopy(); });
+  } else { fallbackCopy(txt); doneCopy(); }
+  function fallbackCopy(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(err){} document.body.removeChild(ta); }
+});
+$('removeSamplesBtn').addEventListener('click',function(){
+  if(!S.samples){ toast('Sample plan already removed'); return; }
+  S.samples=false; S.saved=0; S.monthly=0;
+  S.steps=S.steps.map(function(){ return false; });
+  S.papers=S.papers.map(function(){ return false; });
+  S.areaSel=''; save(); renderJourney(); renderAreas(); renderPapers(); renderAll();
+  toast('Sample plan removed — your own numbers now');
+});
+$('eraseBtn').addEventListener('click',function(){
+  if(!this.dataset.arm){ this.dataset.arm='1'; this.textContent='Tap again to erase everything'; setTimeout(function(){ delete $('eraseBtn').dataset.arm; $('eraseBtn').textContent='Erase everything'; },3000); return; }
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+});
+/* ================= coach ================= */
+var COACH=[
+ ['Quick tour · 1 of 3','Start with the keys fund','Set what you have saved and what you can put aside each month. The ring shows how close you are to the 20% down payment — the real first milestone.'],
+ ['Quick tour · 2 of 3','The real cost, not the sticker price','Change the price, the sale type or the GST switch and watch stamp duty, registration and the all-in total update instantly. Karnataka duty is 2% / 3% / 5% on a first sale, 5% on resale.'],
+ ['Quick tour · 3 of 3','Test the loan before the bank does','The loan lab turns your price, rate and salary into an EMI and a plain-words verdict. Keep it under 40% of your income, and try the prepay simulator.']
+];
+var coachStep=0;
+function showCoach(i){
+  coachStep=i;
+  $('coachEyebrow').textContent=COACH[i][0];
