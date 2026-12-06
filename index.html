@@ -471,3 +471,38 @@ var GUIDES=[
  ['Stamp duty, in plain words','Karnataka charges stamp duty on the <b>higher</b> of the agreement value and the guidance value. On a first sale from a builder it is <b>2%</b> up to &#8377;20 lakh, <b>3%</b> from &#8377;20–45 lakh, and <b>5%</b> above &#8377;45 lakh. On a resale flat or a plot it is a flat <b>5%</b>. Then add a 10% cess and a 2% urban surcharge <i>on the duty</i> — so a 5% duty really costs 5.6%. Registration is a separate <b>2%</b> since 31 Aug 2025. On an &#8377;85 lakh new flat that is &#8377;4,76,000 duty + &#8377;1,70,000 registration = &#8377;6,46,000 before you even move in.'],
  ['What is guidance value?','The government\'s minimum price for a property in an area, set by the Stamps and Registration department. If you buy below it, duty is still charged on the guidance value. Always check the guidance value of the exact survey number on the Kaveri 2.0 portal — it is the number that decides your real tax.'],
  ['RERA before booking','Every new project in Karnataka must be registered with Karnataka RERA, with its number on every ad and brochure. On the RERA site you can see the approved plan, the completion date the builder promised, and any complaints against them. If a builder cannot show a RERA number, walk away — however good the price looks.'],
+ ['New flat vs resale flat','A new flat from a builder gets the lower duty slabs (2% / 3% under &#8377;45 lakh) but may carry 5% GST if it is still under construction. A resale flat has no GST, but duty is a flat 5% and you inherit the previous owner\'s paperwork — so the EC and khata check matters even more. Resale also means you can see the actual flat, the neighbours and the water situation.'],
+ ['A home loan, in plain words','The bank lends about 80% of the agreement value; you bring the rest. Your EMI should stay under <b>40%</b> of your take-home pay. The rate is usually floating, so it rises and falls with the RBI repo rate. A longer tenure means a smaller EMI but much more interest — a &#8377;68 lakh loan at 8.75% costs about &#8377;76 lakh in interest over 20 years. Paying even &#8377;5,000 extra a month can cut years off the loan.'],
+ ['The hidden costs nobody quotes','Beyond price, duty and registration, budget for: maintenance deposit and corpus fund (often &#8377;50,000–2,00,000), car parking (sometimes charged separately), clubhouse charges, legal fees, interiors and furnishing, and moving. A realistic buffer is <b>8–12% over the agreement price</b> — that is why this app adds them all up for you.']
+];
+/* ================= state ================= */
+var DEF={saved:600000,monthly:25000,target:1700000,price:8500000,area:1100,isNew:true,under:false,legal:50000,interiors:300000,dp:20,rate:8.75,years:20,income:160000,extra:5000,rent:22000,hike:5,maint:4000,steps:[true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false],papers:[false,false,false,false,false,false,false,false,false,false,false,false],areaSel:'Whitefield',samples:true,seen:false,coachDone:false};
+var STEP_OFF=[0,3,5,8,11,14]; /* cumulative task offsets: 3,2,3,3,3,3 = 17 tasks */
+var S;
+try{ S=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ S=null; }
+if(!S || typeof S!=='object'){ S=JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+if(!S.samples){ /* keep as-is */ }
+/* ================= utils ================= */
+function $(id){ return document.getElementById(id); }
+function num(v,d){ v=parseFloat(v); return (isFinite(v)&&v>=0)?v:d; }
+function inr(n){ return '\u20B9'+Math.round(n).toLocaleString('en-IN'); }
+function inrShort(n){
+  if(n>=1e7) return '\u20B9'+(n/1e7).toFixed(2).replace(/\.00$/,'')+' Cr';
+  if(n>=1e5) return '\u20B9'+(n/1e5).toFixed(1).replace(/\.0$/,'')+' L';
+  if(n>=1e3) return '\u20B9'+(n/1e3).toFixed(1).replace(/\.0$/,'')+'k';
+  return inr(n);
+}
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },2600); }
+/* ================= pure maths (also used by QA) ================= */
+function dutyRate(price,isNew){
+  if(isNew){ if(price<=2000000) return 0.02; if(price<=4500000) return 0.03; return 0.05; }
+  return 0.05;
+}
+function stampDuty(price,isNew){
+  var base=price*dutyRate(price,isNew);
+  var cess=base*0.10, sur=base*0.02;
+  return {base:base,cess:cess,sur:sur,total:base+cess+sur,rate:dutyRate(price,isNew)};
+}
+function registration(price){ return price*0.02; }
+function gst(price,under){ return under? price*0.05 : 0; }
