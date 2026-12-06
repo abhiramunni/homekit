@@ -1,7 +1,9 @@
 HomeKit — Your First Home, Planned Like a Pro
 Live: https://abhiramunni.github.io/homekit/
-index-publish.html: 52916 bytes, ends with </html>
+index-publish.html: 52918 bytes, ends with </html>
 index.html (assembled, base64 photos): 2000943 bytes
 Photos: homekit-hero.webp (848850 bytes), homekit-flatlay.webp (612216 bytes)
 QA: 66/66 jsdom assertions, node --check OK, zero uncaught JS errors
 Chunks: pubchunks/p01-p16, reassembly byte-identical to index-publish.html
+
+Fix-up 27: journey copy 16 -> 17 (+2 bytes)
