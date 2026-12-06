@@ -175,3 +175,59 @@ section.block{margin-top:26px}
 .acc .a b{color:var(--ink)}
 /* footer / misc */
 .foot{margin:34px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+.foot .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fdf6e9;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:150;opacity:0;transition:all .35s ease;pointer-events:none;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+#coach{position:fixed;inset:0;z-index:180;background:rgba(20,11,6,.55);display:none;align-items:flex-end;justify-content:center}
+#coach.show{display:flex}
+#coach .box{background:var(--card);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:26px;box-shadow:var(--shadow)}
+#coach h3{font-size:24px;margin-bottom:8px}
+#coach p{color:var(--ink2);font-size:15px}
+#coach .dots{display:flex;gap:6px;margin:16px 0}
+#coach .dots i{width:26px;height:5px;border-radius:99px;background:var(--line)}
+#coach .dots i.on{background:var(--terra)}
+#coach .row{display:flex;gap:10px;justify-content:flex-end}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <svg class="key" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="12" stroke="#d9a441" stroke-width="4"/><path d="M33 33 L52 52 M44 41 L50 47 M38 47 L44 53" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/></svg>
+  <h1><span>H</span><span>o</span><span>m</span><span>e</span><span>K</span><span>i</span><span>t</span></h1>
+  <p>Your first home, planned like a pro.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Skip the intro</button>
+</div>
+
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#top" aria-label="HomeKit home">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#221610"/><circle cx="26" cy="26" r="11" fill="none" stroke="#d9a441" stroke-width="5"/><path d="M34 34 L50 50 M44 40 L50 46 M38 46 L44 52" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/></svg>
+      HomeKit
+    </a>
+    <nav class="chips" aria-label="Sections">
+      <a href="#plan">My plan</a><a href="#costs">Real cost</a><a href="#loan">Loan lab</a><a href="#rentbuy">Rent vs buy</a><a href="#areas">Areas</a><a href="#papers">Papers</a><a href="#guides">Guides</a>
+    </nav>
+    <button class="iconbtn" id="tourBtn" type="button">Take the tour</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <img class="bg" src="homekit-hero.webp" alt="A warm apartment building in Bengaluru at golden hour" onerror="this.style.display='none'">
+    <div class="copy">
+      <span class="eyebrow" style="color:#e8cfa5">First-home planner &middot; Bengaluru</span>
+      <h1>Your own front door<br>starts with <em>a number.</em></h1>
+      <p>The sticker price is only the beginning. HomeKit adds the stamp duty, the registration, the loan and the hidden costs — so the number you save for is the real one.</p>
+      <div class="stats">
+        <div class="stat"><b id="heroAllIn">—</b><span>All-in cost</span></div>
+        <div class="stat"><b id="heroFund">—</b><span>Keys fund</span></div>
+        <div class="stat"><b id="heroEmi">—</b><span>EMI / month</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYS FUND -->
+  <section class="keys" id="plan" aria-label="Keys fund">
+    <div class="card">
+      <div class="ringwrap">
