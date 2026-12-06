@@ -286,3 +286,46 @@ section.block{margin-top:26px}
             <button type="button" id="segResale">Resale</button>
           </div>
         </div>
+        <label class="switch" style="margin-top:14px"><input type="checkbox" id="inUnder"> Under-construction flat (adds 5% GST)</label>
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <label class="f" style="flex:1;min-width:140px">Legal + paperwork (&#8377;)<input type="number" id="inLegal" min="0" step="5000" value="50000"></label>
+          <label class="f" style="flex:1;min-width:140px">Interiors + furnishing (&#8377;)<input type="number" id="inInteriors" min="0" step="10000" value="300000"></label>
+        </div>
+        <p class="helper" style="margin-top:12px">Karnataka rates, Dec 2026: stamp duty 2% / 3% / 5% on a first sale (up to &#8377;20L / &#8377;20–45L / above &#8377;45L), 5% on resale. Cess 10% of duty + 2% urban surcharge on duty. Registration is 2% since 31 Aug 2025. Duty is charged on the higher of agreement value and guidance value — check yours on the Kaveri 2.0 portal before you pay.</p>
+      </div>
+      <div class="card">
+        <div class="stackbar" id="stackBar" aria-hidden="true"></div>
+        <div id="costRows"></div>
+        <div class="totalrow"><div><span>All-in cost — price + every charge</span><br><b id="allInTotal">—</b></div><div style="text-align:right"><span id="perSqft">—</span><br><span id="extraOver">—</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOAN LAB -->
+  <section class="block" id="loan" aria-label="Loan lab">
+    <div class="sec-head">
+      <div><span class="eyebrow">The loan lab</span><h2>Can your salary carry this EMI?</h2></div>
+      <span class="pill" id="eligPill">—</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="f" style="flex:1;min-width:130px">Down payment %<input type="number" id="inDp" min="10" max="100" step="5" value="20"></label>
+          <label class="f" style="flex:1;min-width:130px">Interest rate % p.a.<input type="number" id="inRate" min="1" max="20" step="0.05" value="8.75"></label>
+          <label class="f" style="flex:1;min-width:130px">Tenure (years)<input type="number" id="inYears" min="5" max="30" step="1" value="20"></label>
+          <label class="f" style="flex:1;min-width:130px">Monthly income (&#8377;)<input type="number" id="inIncome" min="0" step="5000" value="160000"></label>
+        </div>
+        <div class="kv" style="margin-top:8px"><span>Loan amount</span><b id="loanAmt">—</b></div>
+        <div class="kv"><span>Monthly EMI</span><b id="emiOut">—</b></div>
+        <div class="kv"><span>Total interest over the loan</span><b id="intOut">—</b></div>
+        <div class="kv"><span>Total you pay the bank</span><b id="totOut">—</b></div>
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>EMI as a share of income</span><span id="emiShare">—</span></div>
+          <div class="meter"><i id="emiMeter" style="width:0%"></i></div>
+          <p class="helper" id="eligLine">—</p>
+        </div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Prepay simulator</span>
+        <h3 style="font-size:22px;margin-top:4px">Pay a little extra, finish years early.</h3>
+        <p class="helper">An extra payment every month eats the principal directly. Try it:</p>
