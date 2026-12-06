@@ -744,3 +744,32 @@ var coachStep=0;
 function showCoach(i){
   coachStep=i;
   $('coachEyebrow').textContent=COACH[i][0];
+  $('coachTitle').textContent=COACH[i][1];
+  $('coachText').textContent=COACH[i][2];
+  var dots=document.querySelectorAll('#coach .dots i');
+  dots.forEach(function(d,j){ d.classList.toggle('on',j===i); });
+  $('coachNext').textContent=i===2?'Done':'Next';
+  $('coach').classList.add('show');
+}
+function hideCoach(){ $('coach').classList.remove('show'); }
+$('coachNext').addEventListener('click',function(){
+  if(coachStep>=2){ hideCoach(); S.coachDone=true; save(); }
+  else showCoach(coachStep+1);
+});
+$('coachSkip').addEventListener('click',function(){ hideCoach(); S.coachDone=true; save(); });
+$('tourBtn').addEventListener('click',function(){ showCoach(0); });
+/* ================= intro ================= */
+var intro=$('intro');
+function dismissIntro(){
+  intro.classList.add('hide');
+  if(!S.seen){ S.seen=true; save(); if(!S.coachDone) setTimeout(function(){ showCoach(0); },650); }
+}
+$('introSkip').addEventListener('click',dismissIntro);
+intro.addEventListener('click',function(e){ if(e.target===intro) dismissIntro(); });
+if(S.seen){ intro.classList.add('quick'); }
+setTimeout(dismissIntro, S.seen?1200:4200);
+/* ================= init ================= */
+renderJourney(); renderAreas(); renderPapers(); renderGuides(); renderAll();
+</script>
+</body>
+</html>
