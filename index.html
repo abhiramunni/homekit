@@ -506,3 +506,66 @@ function stampDuty(price,isNew){
 }
 function registration(price){ return price*0.02; }
 function gst(price,under){ return under? price*0.05 : 0; }
+function allIn(o){ var d=stampDuty(o.price,o.isNew); return {duty:d,reg:registration(o.price),gst:gst(o.price,o.under),total:o.price+d.total+registration(o.price)+gst(o.price,o.under)+o.legal+o.interiors}; }
+function emi(P,annualRate,years){
+  var r=annualRate/1200, n=years*12;
+  if(r===0) return P/n;
+  var f=Math.pow(1+r,n);
+  return P*r*f/(f-1);
+}
+function balanceAfter(P,m,annualRate,months){
+  var r=annualRate/1200, f=Math.pow(1+r,months);
+  return P*f - m*(f-1)/r;
+}
+function monthsToPayoff(P,m,annualRate){
+  var r=annualRate/1200;
+  if(m<=P*r) return Infinity;
+  return Math.ceil(Math.log(m/(m-P*r))/Math.log(1+r));
+}
+function rentTotal(rent,hikePct,years){
+  var t=0; for(var y=0;y<years;y++){ t+=rent*12*Math.pow(1+hikePct/100,y); } return t;
+}
+/* ================= render ================= */
+var COLORS=['#b07a3f','#9c4a26','#d9a441','#7a6a3f','#c05a2e','#8a7361'];
+function renderAll(){
+  /* ---- cost stack ---- */
+  var c=allIn({price:S.price,isNew:S.isNew,under:S.under,legal:S.legal,interiors:S.interiors});
+  var parts=[
+    {n:'Agreement price',s:'the flat itself',v:S.price,c:COLORS[0]},
+    {n:'Stamp duty',s:'Karnataka '+(c.duty.rate*100)+'% + cess + surcharge',v:c.duty.total,c:COLORS[1]},
+    {n:'Registration',s:'2% of agreement value',v:c.reg,c:COLORS[2]},
+    {n:'GST',s:S.under?'5% — under-construction':'0% — ready flat',v:c.gst,c:COLORS[3]},
+    {n:'Legal + paperwork',s:'lawyer, verification, misc',v:S.legal,c:COLORS[4]},
+    {n:'Interiors + furnishing',s:'make it liveable',v:S.interiors,c:COLORS[5]}
+  ];
+  var bar=''; parts.forEach(function(p){ bar+='<i style="width:'+(p.v/c.total*100).toFixed(2)+'%;background:'+p.c+'"></i>'; });
+  $('stackBar').innerHTML=bar;
+  var rows=''; parts.forEach(function(p){ rows+='<div class="costrow"><span class="dot" style="background:'+p.c+'"></span><span class="nm">'+p.n+'<small>'+p.s+'</small></span><b>'+inr(p.v)+'</b></div>'; });
+  $('costRows').innerHTML=rows;
+  $('allInTotal').textContent=inr(c.total);
+  $('perSqft').textContent=S.area>0?inr(Math.round(S.price/S.area))+' / sq ft':'—';
+  $('extraOver').textContent='+'+inr(c.total-S.price)+' over the price';
+  $('dutySlab').textContent='Duty slab: '+(c.duty.rate*100)+'% '+(S.isNew?'(first sale)':'(resale)')+' · +2% registration';
+  $('heroAllIn').textContent=inrShort(c.total);
+  /* ---- keys fund ---- */
+  var dp=S.price*S.dp/100;
+  if(S.samples && S.target===DEF.target){ /* target follows dp while sample plan is untouched */ }
+  var tgt=S.target;
+  var pct=tgt>0?Math.min(100,Math.round(S.saved/tgt*100)):0;
+  $('fundRing').style.strokeDashoffset=(389.6*(1-pct/100)).toFixed(1);
+  $('fundPct').textContent=pct+'%';
+  $('heroFund').textContent=pct+'%';
+  var left=Math.max(0,tgt-S.saved);
+  var months=S.monthly>0?Math.ceil(left/S.monthly):0;
+  $('fundLine').textContent=left<=0?'Down payment fully saved — you are ready to hunt.':inr(left)+' to go · about '+months+' month'+(months===1?'':'s')+' at '+inr(S.monthly)+'/mo';
+  /* ---- loan ---- */
+  var loan=S.price-dp;
+  var m=Math.round(emi(loan,S.rate,S.years)); /* round once so EMI x months = total paid */
+  var totalInt=m*S.years*12-loan, totalPaid=m*S.years*12;
+  $('loanAmt').textContent=inr(loan);
+  $('emiOut').textContent=inr(m);
+  $('intOut').textContent=inr(totalInt);
+  $('totOut').textContent=inr(totalPaid);
+  $('heroEmi').textContent=inrShort(m)+'/mo';
+  var share=S.income>0?m/S.income:0;
+  $('emiShare').textContent=Math.round(share*100)+'% of income';
