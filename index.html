@@ -618,3 +618,76 @@ function renderAll(){
 function renderJourney(){
   var html='';
   STEPS.forEach(function(s,si){
+    var done=0; s.tasks.forEach(function(t,ti){ if(S.steps[STEP_OFF[si]+ti]) done++; });
+    html+='<div class="step'+(done===s.tasks.length?' done':'')+'" data-step="'+si+'"><div class="n">'+(si+1)+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="prog">'+done+'/'+s.tasks.length+' done</div><div class="tasks">';
+    s.tasks.forEach(function(t,ti){
+      var idx=STEP_OFF[si]+ti;
+      html+='<label class="task'+(S.steps[idx]?' done':'')+'"><input type="checkbox" data-task="'+idx+'"'+(S.steps[idx]?' checked':'')+'><span>'+t+'</span></label>';
+    });
+    html+='</div></div>';
+  });
+  $('journey').innerHTML=html;
+}
+function renderAreas(){
+  var html='';
+  AREAS.forEach(function(a){
+    var price2=a.rate*1100;
+    html+='<div class="area'+(S.areaSel===a.name?' sel':'')+'" data-area="'+a.name+'"><h3>'+a.name+'</h3><div class="rate">'+inr(a.rate)+'<small> / sq ft</small></div><p>2BHK (1,100 sq ft) ≈ <b>'+inrShort(price2)+'</b></p><p>'+a.note+'</p></div>';
+  });
+  $('areaGrid').innerHTML=html;
+}
+function renderPapers(){
+  var html='';
+  PAPERS.forEach(function(p,i){
+    html+='<label class="paperitem'+(S.papers[i]?' done':'')+'"><input type="checkbox" data-paper="'+i+'"'+(S.papers[i]?' checked':'')+'><span><b>'+p[0]+'</b><span>'+p[1]+'</span></span></label>';
+  });
+  $('papersList').innerHTML=html;
+}
+function renderGuides(){
+  var html='';
+  GUIDES.forEach(function(g,i){
+    html+='<div class="acc" data-g="'+i+'"><button class="q" type="button">'+g[0]+'<span class="chev">+</span></button><div class="a"><p>'+g[1]+'</p></div></div>';
+  });
+  $('guideList').innerHTML=html;
+}
+</script>
+
+<script>
+'use strict';
+/* ================= events ================= */
+function bindNum(id,key,def){
+  var el=$(id); if(!el) return;
+  el.addEventListener('input',function(){
+    S[key]=num(el.value,def);
+    if(key==='price'||key==='dp'){ S.target=Math.round(S.price*S.dp/100); }
+    save(); renderAll();
+  });
+}
+[['inSaved','saved',600000],['inMonthly','monthly',25000],['inTarget','target',1700000],
+ ['inPrice','price',8500000],['inArea','area',1100],['inLegal','legal',50000],['inInteriors','interiors',300000],
+ ['inDp','dp',20],['inRate','rate',8.75],['inYears','years',20],['inIncome','income',160000],
+ ['inExtra','extra',5000],['inRent','rent',22000],['inHike','hike',5],['inMaint','maint',4000]
+].forEach(function(b){ bindNum(b[0],b[1],b[2]); });
+$('inUnder').addEventListener('change',function(){ S.under=this.checked; save(); renderAll(); });
+$('segNew').addEventListener('click',function(){ S.isNew=true; save(); renderAll(); });
+$('segResale').addEventListener('click',function(){ S.isNew=false; save(); renderAll(); });
+document.querySelectorAll('[data-add]').forEach(function(b){
+  b.addEventListener('click',function(){
+    S.saved+=parseInt(b.getAttribute('data-add'),10); save(); renderAll();
+    toast(inr(parseInt(b.getAttribute('data-add'),10))+' added to your keys fund');
+  });
+});
+$('journey').addEventListener('click',function(e){
+  var box=e.target.closest('.step'); if(!box) return;
+  if(e.target.matches('input[type=checkbox]')){
+    var idx=parseInt(e.target.getAttribute('data-task'),10);
+    S.steps[idx]=e.target.checked; save();
+    renderJourney(); renderAll(); return;
+  }
+  box.classList.toggle('open');
+});
+$('areaGrid').addEventListener('click',function(e){
+  var card=e.target.closest('.area'); if(!card) return;
+  var name=card.getAttribute('data-area');
+  var a=AREAS.filter(function(x){ return x.name===name; })[0];
+  if(!a) return;
