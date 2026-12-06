@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeKit — Your First Home, Planned Like a Pro</title>
+<meta name="description" content="Plan your first home in Bengaluru: the real all-in cost with Karnataka stamp duty, a home-loan lab, rent vs buy, a keys fund and the paperwork checklist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221610'/%3E%3Ccircle cx='26' cy='26' r='11' fill='none' stroke='%23d9a441' stroke-width='5'/%3E%3Cpath d='M34 34 L50 50 M44 40 L50 46 M38 46 L44 52' stroke='%23d9a441' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d5; --card:#fffdf8; --ink:#221610; --ink2:#5c4636;
+  --muted:#8a7361; --line:#e5d6bf; --bronze:#b07a3f; --gold:#d9a441; --terra:#9c4a26;
+  --terra2:#c05a2e; --sage:#7a6a3f; --ok:#3f7a4e; --warn:#b07a3f; --bad:#a83a22;
+  --shadow:0 10px 30px rgba(34,22,16,.10); --shadow2:0 4px 14px rgba(34,22,16,.08);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+a{color:var(--terra)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.helper{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.pill.good{background:#eef5ea;color:var(--ok);border-color:#cfe0c8}
+.pill.warn{background:#fbf3e2;color:#8a5a17;border-color:#ecd9ac}
+.pill.bad{background:#fbeae4;color:var(--bad);border-color:#f0c9bb}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#1d120b,#3a2415 55%,#221610);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7ead2;text-align:center;transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .key{width:92px;height:92px;animation:keyturn 1.6s ease-in-out infinite alternate}
+@keyframes keyturn{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+#intro h1{font-size:clamp(44px,9vw,76px);font-weight:600;letter-spacing:.01em;margin-top:18px}
+#intro h1 span{display:inline-block;opacity:0;animation:rise .7s ease forwards}
+#intro h1 span:nth-child(1){animation-delay:.15s}#intro h1 span:nth-child(2){animation-delay:.3s}
+#intro h1 span:nth-child(3){animation-delay:.45s}#intro h1 span:nth-child(4){animation-delay:.6s}
+#intro h1 span:nth-child(5){animation-delay:.75s}#intro h1 span:nth-child(6){animation-delay:.9s}
+#intro h1 span:nth-child(7){animation-delay:1.05s}
