@@ -383,3 +383,62 @@ section.block{margin-top:26px}
       <div class="card">
         <span class="eyebrow">Why this matters</span>
         <h3 style="font-size:22px;margin-top:4px">A cheap flat with bad papers is the most expensive flat.</h3>
+        <p class="helper" style="margin-top:8px">Before you pay a booking amount, ask for the encumbrance certificate and the khata — and get a property lawyer to read the sale deed draft. A lawyer's one-time fee (&#8377;10,000–25,000) is small next to a disputed title.</p>
+        <div class="kv" style="margin-top:12px"><span>Papers verified</span><b id="papersCount">0 / 12</b></div>
+        <div class="meter"><i id="papersMeter" style="width:0%"></i></div>
+        <p class="helper" id="papersLine">Nothing verified yet — start with the encumbrance certificate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLATLAY BAND -->
+  <div class="band">
+    <img src="homekit-flatlay.webp" alt="House keys, a wooden model house, property papers and a calculator on a desk" loading="lazy" onerror="this.style.display='none'">
+    <blockquote>&ldquo;Nobody buys a home in one day. They buy it in a hundred small decisions — and the first one is knowing the real number.&rdquo;<small>HomeKit &middot; built for first-time buyers in Bengaluru</small></blockquote>
+  </div>
+
+  <!-- GUIDES -->
+  <section class="block" id="guides" aria-label="Guides">
+    <div class="sec-head">
+      <div><span class="eyebrow">Plain words</span><h2>Six things, explained simply</h2></div>
+    </div>
+    <div id="guideList"></div>
+  </section>
+
+  <div class="foot">
+    <div class="btns">
+      <button class="btn gold" id="copyBtn" type="button">Copy my home plan</button>
+      <button class="btn ghost" id="removeSamplesBtn" type="button">Remove sample plan</button>
+      <button class="btn ghost" id="eraseBtn" type="button">Erase everything</button>
+    </div>
+    <p>All figures are indicative, for planning only — rates change, and the sub-registrar's office has the final word. Check stamp duty on the Kaveri 2.0 portal and the project on Karnataka RERA before you pay anything. This is not financial advice.</p>
+    <p style="margin-top:6px">HomeKit &middot; single file, no account, everything saved on your device.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="box">
+    <span class="eyebrow" id="coachEyebrow">Quick tour &middot; 1 of 3</span>
+    <h3 id="coachTitle">Start with the keys fund</h3>
+    <p id="coachText">Set what you have saved and what you can put aside each month. The ring shows how close you are to the 20% down payment — the real first milestone.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="row">
+      <button class="btn ghost" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn gold" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= data ================= */
+var KEY='homekit-v1';
+var AREAS=[
+ {name:'Whitefield',rate:7700,note:'IT corridor, metro on the Purple Line; most 2BHKs are new builds.'},
+ {name:'Electronic City',rate:6200,note:'Lowest entry price in the city; metro Yellow Line reaches here.'},
+ {name:'Sarjapur Road',rate:7900,note:'Fast-growing stretch; check water supply and road width first.'},
+ {name:'BTM Layout',rate:9400,note:'Central, well-connected; mostly resale stock, narrow lanes.'},
+ {name:'JP Nagar',rate:10400,note:'Quiet, green, established; strong resale demand.'},
+ {name:'Hebbal',rate:11200,note:'North-side growth; airport road and Manyata Tech Park nearby.'},
