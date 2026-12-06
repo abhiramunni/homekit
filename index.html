@@ -329,3 +329,57 @@ section.block{margin-top:26px}
         <span class="eyebrow">Prepay simulator</span>
         <h3 style="font-size:22px;margin-top:4px">Pay a little extra, finish years early.</h3>
         <p class="helper">An extra payment every month eats the principal directly. Try it:</p>
+        <label class="f" style="margin-top:12px">Extra every month (&#8377;)<input type="number" id="inExtra" min="0" step="1000" value="5000"></label>
+        <div class="kv" style="margin-top:10px"><span>Loan finishes in</span><b id="preMonths">—</b></div>
+        <div class="kv"><span>Months saved</span><b id="preSaved">—</b></div>
+        <div class="kv"><span>Interest saved</span><b id="preIntSaved">—</b></div>
+        <p class="helper" style="margin-top:10px">Rule of thumb: keep the EMI under 40% of your take-home pay. A floating rate moves when the RBI moves the repo rate — it was 6.00% after the Dec 2026 hike, and home-loan rates sit roughly 2.5–3.5 points above it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENT VS BUY -->
+  <section class="block" id="rentbuy" aria-label="Rent vs buy">
+    <div class="sec-head">
+      <div><span class="eyebrow">The honest question</span><h2>Rent or buy — for five years?</h2></div>
+      <span class="pill" id="rvbPill">—</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="f" style="flex:1;min-width:130px">Similar flat's rent / month (&#8377;)<input type="number" id="inRent" min="0" step="500" value="22000"></label>
+          <label class="f" style="flex:1;min-width:130px">Rent hike / year %<input type="number" id="inHike" min="0" max="20" step="1" value="5"></label>
+          <label class="f" style="flex:1;min-width:130px">Maintenance / month (&#8377;)<input type="number" id="inMaint" min="0" step="500" value="4000"></label>
+        </div>
+        <p class="helper" style="margin-top:12px">This compares the next five years only. It ignores house-price growth and the tax break on home-loan interest — both can tilt the answer. The point is to see the two piles of money side by side.</p>
+      </div>
+      <div class="card">
+        <div class="kv"><span>5 years of rent (gone for good)</span><b id="rentTotal">—</b></div>
+        <div class="kv"><span>5 years of EMI + maintenance</span><b id="buyTotal">—</b></div>
+        <div class="kv"><span>…of which interest (also gone)</span><b id="buyInterest">—</b></div>
+        <div class="kv"><span>…of which principal (now yours)</span><b id="buyPrincipal">—</b></div>
+        <p class="helper" style="margin-top:12px" id="rvbVerdict">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="block" id="areas" aria-label="Bengaluru areas">
+    <div class="sec-head">
+      <div><span class="eyebrow">Where in Bengaluru?</span><h2>What a 2BHK costs, area by area</h2></div>
+    </div>
+    <p class="helper" style="margin-bottom:12px">Indicative &#8377;/sq ft for new apartments, Dec 2026, for a 1,100 sq ft 2BHK. Tap a card to load its price into the cost stack above.</p>
+    <div class="grid3" id="areaGrid"></div>
+  </section>
+
+  <!-- PAPERS -->
+  <section class="block" id="papers" aria-label="Paperwork checklist">
+    <div class="sec-head">
+      <div><span class="eyebrow">Paperwork</span><h2>Twelve papers before you sign</h2></div>
+      <span class="pill" id="papersPill">0 of 12 verified</span>
+    </div>
+    <div class="grid2">
+      <div class="card" id="papersList"></div>
+      <div class="card">
+        <span class="eyebrow">Why this matters</span>
+        <h3 style="font-size:22px;margin-top:4px">A cheap flat with bad papers is the most expensive flat.</h3>
